@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8"><title>Repassem! Sistema Solar, Terra i mapes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffbe8;--card:#fff;--ink:#1d2b28;--mut:#5a6b66;--y:#f0d000;--t:#7fb0a5;--td:#2e6b60;--soft:#e4f0ec;--line:#d5e3de;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14201e;--card:#1d2e2b;--ink:#eef6f3;--mut:#a5bbb5;--soft:#25403b;--line:#35524c;--td:#9fd3c7}}
+*{box-sizing:border-box}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.1;margin:0}
+header{text-align:center;padding:26px 16px 8px}
+h1{font-size:clamp(38px,8vw,64px);font-weight:800;letter-spacing:.02em}
+header p{margin:6px auto 0;color:var(--mut);max-width:50ch}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 14px;border-bottom:2px solid var(--line)}
+nav button{flex:none;border:0;border-radius:99px;padding:8px 16px;font:700 15px Nunito,sans-serif;background:var(--soft);color:var(--ink);cursor:pointer}
+nav button[aria-current=true]{background:var(--y);color:#2a2400}
+button:focus-visible{outline:3px solid var(--td);outline-offset:2px}
+main{max-width:920px;margin:0 auto;padding:20px 14px 60px}
+section{display:none}section.on{display:block}
+h2{font-size:34px;background:var(--y);color:#2a2400;display:inline-block;padding:4px 26px 4px 18px;border-radius:0 99px 99px 0;margin-left:-14px}
+.lead{margin:12px 0 16px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.c{background:var(--card);border:2px solid var(--t);border-radius:16px;padding:14px}
+.c h3{font-size:20px;color:var(--td)}.c p{margin:4px 0 0}
+.big{font-size:34px}
+svg{width:100%;height:auto;display:block}
+.info{min-height:3.2em;background:var(--soft);border-radius:12px;padding:10px 14px;margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.btn{border:2px solid var(--td);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;font:700 15px Nunito,sans-serif;cursor:pointer}
+.btn.on{background:var(--td);color:#fff}
+.hot{cursor:pointer}.hot:hover{opacity:.8}
+.tip{color:var(--mut);font-size:15px}
+.nest{padding:10px;border-radius:16px;background:var(--soft);border:2px solid var(--t);margin-top:8px}
+.nest b{display:block;color:var(--td)}
+.mn{background:var(--y);color:#2a2400;border-radius:14px;padding:12px 16px;font-weight:700;margin-top:12px}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:2px 0 6px}.bar i{display:block;height:100%;background:var(--td)}
+.q button{display:block;width:100%;text-align:left;margin:6px 0}
+.ok{background:#2f8f5b!important;color:#fff!important;border-color:#2f8f5b!important}.ko{background:#c0463a!important;color:#fff!important;border-color:#c0463a!important}
+.steps{counter-reset:s;padding:0;list-style:none}
+.steps li{counter-increment:s;padding-left:44px;position:relative;margin:10px 0}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--y);color:#2a2400;font:800 18px "Baloo 2";display:grid;place-items:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.home{display:inline-block;margin:0 0 12px;padding:8px 16px;border-radius:999px;border:2px solid var(--td);background:var(--card);color:var(--ink);font:700 .95rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none}.home:hover,.home:focus-visible{background:var(--td);color:#fff;border-color:var(--td);outline:none}
+</style></head><body>
+<header><a class="home" href="https://jpc8500.github.io/learn-html/">← Tornar a l’índex</a><h1>Repassem!</h1><p>Toca, mou i descobreix: tot el que has après del Sistema Solar, la Terra i els mapes.</p></header>
+<nav id="nav" aria-label="Temes"></nav>
+<main>
+
+<section id="sol"><h2>Sistema Solar</h2>
+<p class="lead">Hi ha <b>8 planetes</b> al nostre Sistema Solar. Toca un planeta! Si vols posar-te a prova, amaga els noms i endevina’ls.</p>
+<div class="box"><div class="row"><button class="btn" id="hide">Amaga els noms</button></div>
+<svg viewBox="0 0 760 190" role="img" aria-label="Els 8 planetes ordenats des del Sol" id="pl"></svg><div class="info" id="plinfo">Toca un planeta per saber-ne més.</div></div>
+<div class="grid">
+<div class="c"><h3>Òrbita</h3><p>Camí que segueix un planeta o un satèl·lit quan gira al voltant d’un altre objecte. La Terra gira al voltant del Sol.</p></div>
+<div class="c"><h3>Gravetat</h3><p>Força invisible que fa que les coses caiguin cap avall i que els planetes girin al voltant del Sol.</p></div>
+<div class="c"><h3>Astrònom</h3><p>Persona que estudia els estels, els planetes i l’espai amb telescopis i observatoris.</p></div>
+<div class="c"><h3>Astronauta</h3><p>Persona que viatja a l’espai dins de coets o estacions espacials.</p></div>
+<div class="c"><h3>Geògraf</h3><p>Persona que estudia la Terra: paisatges, països, muntanyes, rius i com hi viuen les persones.</p></div>
+<div class="c"><h3>Constel·lacions</h3><p>Grup d’estrelles que, unides amb la imaginació, formen un dibuix al cel (un os, un lleó…) i ens ajuden a orientar-nos.</p></div></div></section>
+
+<section id="terra"><h2>La Terra</h2>
+<p class="lead">La Terra fa dos moviments: la <b>rotació</b> i la <b>translació</b>.</p>
+<div class="grid">
+<div class="box"><h3>Rotació</h3>
+<svg viewBox="0 0 240 200" role="img" aria-label="La Terra gira sobre si mateixa">
+<defs><clipPath id="g"><circle cx="120" cy="100" r="70"/></clipPath></defs>
+<circle cx="120" cy="100" r="70" fill="#3d7fc4"/>
+<g clip-path="url(#g)"><g><animateTransform attributeName="transform" type="translate" from="-140 0" to="140 0" dur="8s" repeatCount="indefinite"/>
+<path id="land" d="M-10 70q20-25 45-10t20 35-25 25-20 25-25-20 5-55zM85 60q25-15 40 5t-10 40-20 20-20-30zM140 95q20-10 35 5t-5 30-30-10z" fill="#f0d000" transform="translate(30 0)"/>
+<use href="#land" x="280"/></g>
+<rect x="120" y="30" width="80" height="140" fill="#000" opacity=".55"/></g>
+<line x1="150" y1="14" x2="90" y2="186" stroke="var(--ink)" stroke-width="3"/>
+<text x="196" y="52" font-size="13" fill="var(--ink)">nit</text><text x="40" y="52" font-size="13" fill="var(--ink)">dia</text></svg>
+<p>Duració: <b>24 hores = 1 dia</b>.<br>Provoca: <b>el dia i la nit</b>.</p></div>
+<div class="box"><h3>Translació</h3>
+<svg viewBox="0 0 300 200" role="img" aria-label="La Terra gira al voltant del Sol">
+<ellipse cx="150" cy="100" rx="120" ry="60" fill="none" stroke="#b5453a" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="150" cy="100" r="22" fill="#ffb300"/><text x="150" y="104" text-anchor="middle" font-size="11" fill="#2a2400" font-weight="700">SOL</text>
+<circle r="11" fill="#3d7fc4"><animateMotion dur="10s" repeatCount="indefinite" path="M270 100a120 60 0 1 1-240 0a120 60 0 1 1 240 0"/></circle></svg>
+<p>Duració: <b>365 dies i 6 hores = 1 any</b>.<br>Provoca: <b>les estacions</b>.</p></div></div>
+<div class="mn">Truc: rotació = el dia · translació = l’any.</div></section>
+
+<section id="lluna"><h2>La Lluna</h2>
+<p class="lead">La Lluna també fa dos moviments, com la Terra: <b>rotació</b> i <b>translació</b> sobre la Terra. Toca cada fase.</p>
+<div class="box"><svg viewBox="0 0 520 330" id="mn" role="img" aria-label="Fases de la Lluna al voltant de la Terra"></svg><div class="info" id="mninfo">Toca una Lluna.</div></div></section>
+
+<section id="capes"><h2>Aterrem a la Terra</h2>
+<p class="lead">La Terra té quatre grans parts. Toca-les.</p>
+<div class="box"><svg viewBox="0 0 620 330" id="sf" role="img" aria-label="Les quatre esferes de la Terra"></svg><div class="info" id="sfinfo">Toca una bombolla.</div></div></section>
+
+<section id="relleu"><h2>Relleu</h2>
+<p class="lead">El relleu és el conjunt de formes de la superfície terrestre: muntanyes, valls… Hi ha dos grans grups. Toca les etiquetes del dibuix.</p>
+<div class="box"><svg viewBox="0 0 700 260" id="rl" role="img" aria-label="Perfil del relleu"></svg><div class="info" id="rlinfo">Toca una etiqueta.</div></div>
+<div class="grid">
+<div class="c"><h3>De costa</h3><p>🏝️ <b>Illa</b> · 🌊 <b>Península</b> · 🧗 <b>Penya-segat</b> · 🏖️ <b>Golf</b> · 🌿 <b>Delta</b></p></div>
+<div class="c"><h3>D’interior: muntanya</h3><p>⛰️ <b>Serralada</b> · 🏞️ <b>Vall</b> · 🌋 <b>Muntanya</b></p></div>
+<div class="c"><h3>D’interior: plana</h3><p>🏜️ <b>Altiplà</b> · 🌾 <b>Depressió</b> · ⛰️ <b>Turó</b></p></div></div></section>
+
+<section id="clima"><h2>Clima</h2>
+<p class="lead">A Catalunya trobem <b>4 tipus de clima</b>. Compara’ls.</p>
+<div class="grid" id="cl"></div></section>
+
+<section id="paisatge"><h2>Paisatges en transformació</h2>
+<p class="lead">Toca cada pas per veure com es forma el relleu.</p>
+<div class="box"><svg viewBox="0 0 700 250" id="er" role="img" aria-label="Erosió, transport i sedimentació"></svg><div class="info" id="erinfo">Toca un pas.</div></div>
+<div class="mn">EROSIÓ = trenca → TRANSPORT = mou → SEDIMENTACIÓ = deixa → FORMACIÓ DEL RELLEU = transforma el paisatge.</div></section>
+
+<section id="org"><h2>Organitzem la Terra</h2>
+<p class="lead">Del més gran al més petit, com una nina russa.</p>
+<div class="box"><div class="nest"><b>🌍 La Terra</b><div class="nest"><b>País: Espanya</b><div class="nest"><b>Comunitat autònoma: Catalunya</b><div class="nest"><b>Ciutat: Badalona</b><div class="nest"><b>Barri: Progrés</b><div class="nest"><b>Carrer: Carrer de la Conquista</b></div></div></div></div></div></div></div>
+<h3 style="margin:18px 0 6px">Com representem la Terra?</h3>
+<div class="grid"><div class="c"><div class="big">🌐</div><h3>Globus terraqüi</h3><p>Maqueta esfèrica que mostra la Terra tal com és.</p></div>
+<div class="c"><div class="big">🗺️</div><h3>Mapes</h3><p>Dibuixos sobre una superfície plana que representen tota o una part de la Terra.</p></div>
+<div class="c"><div class="big">🛰️</div><h3>Fotografies</h3><p>Gràcies als satèl·lits, podem fotografiar la Terra des de l’espai.</p></div></div></section>
+
+<section id="mon"><h2>La superfície terrestre</h2>
+<p class="lead">Està formada per <b>continents</b> (terra) i <b>oceans</b> (grans masses d’aigua). Toca el mapa esquemàtic.</p>
+<div class="box"><svg viewBox="0 0 700 330" id="wm" role="img" aria-label="Mapa esquemàtic de continents i oceans"></svg><div class="info" id="wminfo">Toca un continent o un oceà.</div></div></section>
+
+<section id="orient"><h2>Ens orientem</h2>
+<p class="lead">Els punts cardinals són quatre: <b>nord, sud, est i oest</b>. El Sol surt per l’<b>est</b>, es pon per l’<b>oest</b> i al migdia està cap al <b>sud</b>. Mou el control!</p>
+<div class="box"><svg viewBox="0 0 700 220" role="img" aria-label="Posició del Sol al llarg del dia">
+<rect width="700" height="220" rx="14" id="sky" fill="#bfe3f5"/>
+<path d="M0 170q175-40 350 0t350 0v50H0z" fill="#6aa86a"/>
+<circle id="sun" r="24" fill="#ffc400"/>
+<text x="40" y="205" font-weight="800" fill="#12301f">EST</text><text x="330" y="205" font-weight="800" fill="#12301f">SUD</text><text x="620" y="205" font-weight="800" fill="#12301f">OEST</text></svg>
+<input type="range" id="sl" min="0" max="100" value="0" style="width:100%" aria-label="Hora del dia"><div class="info" id="slinfo"></div></div>
+<h3 style="margin:18px 0 6px">Ens situem al territori</h3>
+<div class="grid"><div class="c"><div class="big">🧭</div><h3>Brúixola</h3><p>Sempre indica el nord magnètic amb una agulla imantada.</p></div>
+<div class="c"><div class="big">🗺️</div><h3>Mapes</h3><p>Representacions planes d’una part o de tota la superfície terrestre.</p></div>
+<div class="c"><div class="big">📍</div><h3>GPS</h3><p>Sistema de posicionament global que usa satèl·lits.</p></div>
+<div class="c"><div class="big">🏔️</div><h3>Altres referències</h3><p>Estels, relleu, rius, vegetació, edificis singulars…</p></div></div></section>
+
+<section id="mapes"><h2>Interpretem mapes i plànols</h2>
+<p class="lead">Toca les parts del mapa per descobrir-ne els elements.</p>
+<div class="box"><svg viewBox="0 0 700 300" id="mp" role="img" aria-label="Mapa amb els seus elements"></svg><div class="info" id="mpinfo">Toca un element.</div></div>
+<div class="grid"><div class="c"><h3>Elements dels mapes</h3><p>Títol · Llegenda · Contingut · Rosa dels vents · Escala</p></div>
+<div class="c"><h3>Elements dels plànols</h3><p>Títol · Llegenda · Contingut (carrers, edificis, places, parcs, rius) · Escala</p></div></div></section>
+
+<section id="coord"><h2>Localitzem un punt en el mapa</h2>
+<p class="lead">Toca la quadrícula i obtindràs les coordenades. Sempre s’escriu <b>primer la latitud</b> (N o S) i <b>després la longitud</b> (E o W).</p>
+<div class="box"><svg viewBox="0 0 700 330" id="co" role="img" aria-label="Quadrícula de coordenades"></svg><div class="info" id="coinfo" style="font:800 24px 'Baloo 2'">Toca un punt.</div></div>
+<ol class="steps box">
+<li><b>Identifiquem els paral·lels (latitud):</b> mirem si el punt és al nord (N) o al sud (S) de l’Equador i quin grau té.</li>
+<li><b>Identifiquem els meridians (longitud):</b> mirem si és a l’est (E) o a l’oest (W) de Greenwich i quin grau té.</li>
+<li><b>Trobem la intersecció</b> dels paral·lels i del meridià.</li>
+<li><b>Escrivim les coordenades:</b> per exemple, 30° N, 30° E.</li>
+<li><b>Localitzem el punt al mapa</b> marcant-lo amb les seves coordenades.</li></ol></section>
+
+<section id="quiz"><h2>Posa’t a prova</h2>
+<p class="lead">Contesta les preguntes. <span id="sc" class="tip"></span></p><div id="qz"></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),N="http://www.w3.org/2000/svg";
+const tabs=[["sol","Sistema Solar"],["terra","La Terra"],["lluna","La Lluna"],["capes","Esferes"],["relleu","Relleu"],["clima","Clima"],["paisatge","Paisatges"],["org","Organitzem"],["mon","Continents"],["orient","Orientació"],["mapes","Mapes"],["coord","Coordenades"],["quiz","Quiz"]];
+const nav=$("nav");
+function show(id){if(!tabs.some(t=>t[0]==id))id="sol";document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==id));[...nav.children].forEach(b=>b.setAttribute("aria-current",b.dataset.id==id));try{history.replaceState(null,"","#"+id)}catch(e){}scrollTo(0,0)}
+tabs.forEach(t=>{const b=document.createElement("button");b.textContent=t[1];b.dataset.id=t[0];b.onclick=()=>show(t[0]);nav.appendChild(b)});
+const E=(h)=>h;
+/* Sistema solar */
+const P=[["Mercuri",9,"#9a9a9a","El més proper al Sol."],["Venus",15,"#e3b45c","Un planeta molt calent."],["Terra",16,"#3d7fc4","El nostre planeta: aquí hi ha vida."],["Mart",12,"#c4553a","El planeta roig."],["Júpiter",38,"#d9a273","El planeta més gran."],["Saturn",32,"#e8cf8e","Té uns anells molt famosos."],["Urà",22,"#8fd3d9","Gira inclinat com una pilota rodant."],["Neptú",21,"#3f5fc4","El més llunyà del Sol."]];
+let hidden=false,pl="";
+function drawPl(){let x=70,s='<circle cx="-70" cy="70" r="110" fill="#ffb300"/>';P.forEach((p,i)=>{x+=p[1]+22;if(i==5)s+=`<ellipse cx="${x}" cy="70" rx="${p[1]*1.6}" ry="8" fill="none" stroke="#b79a4c" stroke-width="3"/>`;
+s+=`<g class="hot" tabindex="0" role="button" data-i="${i}"><circle cx="${x}" cy="70" r="${p[1]}" fill="${p[2]}" stroke="var(--ink)" stroke-width="1.5"/><text x="${x}" y="${150+(i%2)*22}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${hidden?"?":p[0]}</text></g>`;x+=p[1]});
+$("pl").innerHTML=s;$("pl").querySelectorAll("g").forEach(g=>{const f=()=>{const p=P[g.dataset.i];$("plinfo").innerHTML=hidden?"Quin planeta és? Desactiva «Amaga» per comprovar-ho: <b>el "+(+g.dataset.i+1)+"r des del Sol</b>.":`<b>${p[0]}</b> — planeta número ${+g.dataset.i+1}. ${p[3]}`};g.onclick=f;g.onkeydown=e=>{if(e.key=="Enter")f()}})}
+$("hide").onclick=()=>{hidden=!hidden;$("hide").classList.toggle("on",hidden);$("hide").textContent=hidden?"Mostra els noms":"Amaga els noms";drawPl()};drawPl();
+/* Lluna */
+const M=[["Nova",410,160,0,"Lluna nova: no la veiem il·luminada."],["Plena",70,160,2,"Lluna plena: la veiem sencera i brillant."],["Creixent",240,285,1,"Lluna creixent: cada nit se’n veu una mica més."],["Decreixent",240,40,3,"Lluna minvant (decreixent): cada nit se’n veu una mica menys."]];
+function moon(m,sel){const [n,x,y,k]=m;let s=`<g class="hot" tabindex="0" role="button" data-n="${n}"><circle cx="${x}" cy="${y}" r="28" fill="#4a5568" stroke="${sel?"#f0d000":"var(--line)"}" stroke-width="${sel?5:2}"/>`;
+if(k==2)s+=`<circle cx="${x}" cy="${y}" r="26" fill="#f4f1dc"/>`;
+if(k==1)s+=`<path d="M${x} ${y-26}a26 26 0 0 1 0 52z" fill="#f4f1dc"/>`;
+if(k==3)s+=`<path d="M${x} ${y-26}a26 26 0 0 0 0 52z" fill="#f4f1dc"/>`;
+return s+`<text x="${x}" y="${y+(y>250?52:y<60?-38:50)}" text-anchor="middle" font-weight="700" font-size="15" fill="var(--ink)">${n}</text></g>`}
+function drawMn(sel){$("mn").innerHTML=`<circle cx="240" cy="160" r="30" fill="#3d7fc4"/><circle cx="240" cy="160" r="30" fill="none"/><ellipse cx="240" cy="160" rx="170" ry="125" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 5"/><circle cx="500" cy="160" r="30" fill="#ffb300" opacity="0"/><g><circle cx="560" cy="160" r="46" fill="#ffb300"/><text x="560" y="166" text-anchor="middle" font-weight="800" fill="#2a2400">SOL</text></g><text x="240" y="165" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">TERRA</text>`+M.map(m=>moon(m,m[0]==sel)).join("");
+$("mn").querySelectorAll("g[data-n]").forEach(g=>{const f=()=>{const m=M.find(a=>a[0]==g.dataset.n);$("mninfo").innerHTML="<b>"+m[0]+":</b> "+m[4];drawMn(m[0])};g.onclick=f;g.onkeydown=e=>{if(e.key=="Enter")f()}})}
+drawMn("");
+/* generic hotspot helper */
+function hs(svg,info,items,def){const o=$(svg);o.querySelectorAll("[data-k]").forEach(g=>{const f=()=>{$(info).innerHTML=items[g.dataset.k];o.querySelectorAll("[data-k]").forEach(h=>h.style.filter=h==g?"drop-shadow(0 0 5px #f0d000)":"")};g.classList.add("hot");g.setAttribute("tabindex",0);g.setAttribute("role","button");g.onclick=f;g.onkeydown=e=>{if(e.key=="Enter")f()}})}
+/* Esferes */
+const B=[["Biosfera","#7fb0a5",20,50,"Conjunt de tots els <b>éssers vius</b> que habiten el planeta. 🌳🐘"],["Atmosfera","#a8d160",410,40,"<b>Capa de gasos</b> que envolta la Terra. 💨"],["Hidrosfera","#7fe0f0",20,210,"Conjunt de tota <b>l’aigua</b> que hi ha a la Terra. Cicle de l’aigua. 💧"],["Geosfera","#f6cf9d",410,210,"<b>Part rocosa</b> de la Terra. 🪨"]];
+$("sf").innerHTML='<circle cx="310" cy="165" r="85" fill="#3d7fc4"/><path d="M270 110q30-25 55-5t5 40-30 30-45-20zM330 175q30-5 40 20t-25 25-25-20z" fill="#6db36a"/>'+B.map((b,i)=>`<g data-k="${i}"><line x1="310" y1="165" x2="${b[2]+95}" y2="${b[3]+35}" stroke="${b[1]}" stroke-width="5"/><rect x="${b[2]}" y="${b[3]}" width="190" height="70" rx="35" fill="var(--card)" stroke="${b[1]}" stroke-width="4"/><text x="${b[2]+95}" y="${b[3]+42}" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="20" fill="var(--ink)">${b[0]}</text></g>`).join("");
+hs("sf","sfinfo",B.map(b=>"<b>"+b[0]+":</b> "+b[4]));
+/* Relleu */
+const R={0:"<b>Muntanya / serralada:</b> conjunt de muntanyes enllaçades. Interior, grup muntanya.",1:"<b>Vall:</b> terreny baix entre muntanyes, sovint amb un riu.",2:"<b>Altiplà:</b> terreny pla i alt, a molta altitud.",3:"<b>Depressió:</b> zona plana més baixa que el terreny del voltant.",4:"<b>Costa:</b> on la terra toca el mar. Hi trobem illes, penínsules, penya-segats, golfs i deltes.",5:"<b>Mar</b> 🌊"};
+$("rl").innerHTML='<rect width="700" height="260" rx="14" fill="#cfe9f6"/><path d="M0 200L40 150 90 70 130 120 160 95 200 190 240 190 245 130 380 130 385 185 480 185 520 170 580 170 620 190 700 205V260H0z" fill="#b99b6b"/><path d="M90 70l-14 20 14-8 12 10z" fill="#fff"/><path d="M0 218q40-12 90 0t90 0 90 0 90 0 90 0 90 0 90 0V260H0z" fill="#3d7fc4" opacity="0" /><path d="M590 190q60-10 110 15V260H590z" fill="#3d7fc4"/>'+[[0,90,50,"Serralada"],[1,180,175,"Vall"],[2,310,120,"Altiplà"],[3,430,170,"Depressió"],[4,600,170,"Costa"]].map(a=>`<g data-k="${a[0]}"><rect x="${a[1]-50}" y="${a[2]-20}" width="100" height="28" rx="14" fill="var(--card)" stroke="var(--td)" stroke-width="2"/><text x="${a[1]}" y="${a[2]}" text-anchor="middle" font-weight="800" font-size="15" fill="var(--ink)">${a[3]}</text></g>`).join("");
+hs("rl","rlinfo",R);
+/* Clima */
+const C=[["Litoral","#f9d5b0","🏖️","Estius i hiverns suaus. Pluja: tardor i primavera.",[55,30,50]],["Interior","#fff3a8","☀️","Estius molt calorosos, hiverns molt freds (sovint hi glaça).",[95,10,25]],["Alta muntanya","#c8e6c9","🏔️","Estius força frescos, hiverns molt freds. Plou o neva tot l’any.",[35,85,85]],["Atlàntic","#a9d36a","🌧️","Estius frescos, hiverns freds. Pluges abundants tot l’any.",[40,45,100]]];
+$("cl").innerHTML=C.map(c=>`<div class="c" style="background:${c[1]};color:#1d2b28;border-color:#0002"><div class="big">${c[2]}</div><h3 style="color:#1d2b28">${c[0]}</h3><p>${c[3]}</p><p class="tip" style="color:#334">Calor d’estiu</p><div class="bar"><i style="width:${c[4][0]}%"></i></div><p class="tip" style="color:#334">Fred d’hivern</p><div class="bar"><i style="width:${c[4][1]}%"></i></div><p class="tip" style="color:#334">Precipitacions</p><div class="bar"><i style="width:${c[4][2]}%"></i></div></div>`).join("");
+/* Erosió */
+const ER=["<b>Erosió:</b> l’aigua, el vent o el gel desgasten i trenquen les roques i la terra en trossets petits.","<b>Transport:</b> l’aigua o el vent arrosseguen aquests trossets d’un lloc a un altre.","<b>Sedimentació:</b> quan l’aigua o el vent perden força, els trossets s’aturen i s’acumulen en un lloc nou.","<b>Formació del relleu:</b> amb molt de temps, l’erosió, el transport i la sedimentació transformen el paisatge i creen noves formes."];
+$("er").innerHTML='<path d="M0 250L0 170 100 60 190 140 250 200 700 210V250z" fill="#d6b37a"/><path d="M330 215q80-30 160 0t210-5V250H330z" fill="#ecd08f"/><path d="M110 70q40 30 80 70" stroke="#3d7fc4" stroke-width="5" fill="none" stroke-dasharray="2 8" stroke-linecap="round"/>'+[[0,40,"Erosió","🪨💧"],[1,260,"Transport","➡️"],[2,490,"Sedimentació","⏳"],[3,610,"Formació","🏜️"]].map((a,i)=>`<g data-k="${a[0]}"><rect x="${a[1]}" y="${i==0?20:i==1?95:i==2?130:30}" width="${i==3?85:120}" height="48" rx="24" fill="var(--card)" stroke="var(--td)" stroke-width="3"/><text x="${a[1]+(i==3?42:60)}" y="${(i==0?20:i==1?95:i==2?130:30)+30}" text-anchor="middle" font-weight="800" font-size="15" fill="var(--ink)">${a[2]}</text></g>`).join("");
+hs("er","erinfo",ER);
+/* Mon */
+const W=[["Amèrica","#f5a623","M70 40l90-20 60 40-30 60 20 30-40 40 30 60-30 70-50-60-10-80-60-50z",110,150],["Europa","#7bc96f","M330 60l50-25 40 20-10 40-60 10z",375,60],["Àfrica","#f08fbf","M335 120l80-10 30 50-30 70-30 60-40-50-20-70z",385,170],["Àsia","#f0e050","M430 45l130-20 90 30-20 70-70 30-50-30-40 20-40-50z",540,75],["Oceania","#ff7a2f","M560 220l80-10 30 40-60 35-50-20z",615,250],["Antàrtida","#ffffff","M80 308q270-20 540 0v22H80z",350,322]];
+const O=[["Oceà Pacífic",40,250],["Oceà Atlàntic",255,130],["Oceà Índic",475,215],["Oceà Glacial Antàrtic",350,298]];
+$("wm").innerHTML='<rect width="700" height="330" rx="14" fill="#9ed3ee"/>'+W.map((w,i)=>`<g data-k="${i}"><path d="${w[2]}" fill="${w[1]}" stroke="#0004" stroke-width="2"/><text x="${w[3]}" y="${w[4]}" text-anchor="middle" font-weight="800" font-size="14" fill="#1d2b28">${w[0]}</text></g>`).join("")+O.map((o,i)=>`<g data-k="${6+i}"><text x="${o[1]}" y="${o[2]}" font-weight="800" font-size="13" fill="#0b3a66" font-style="italic">${o[0]}</text></g>`).join("");
+hs("wm","wminfo",[...W.map(w=>"<b>"+w[0]+":</b> continent."),...O.map(o=>"<b>"+o[0]+":</b> gran massa d’aigua.")]);
+/* Orientació */
+function sun(){const v=+$("sl").value,x=60+v*5.8,y=165-Math.sin(v/100*Math.PI)*130,s=$("sun");s.setAttribute("cx",x);s.setAttribute("cy",y);$("sky").setAttribute("fill",v<8||v>92?"#f7b58c":"#bfe3f5");
+$("slinfo").innerHTML=v<20?"<b>Matí:</b> el Sol surt per l’<b>est</b>.":v>80?"<b>Tarda:</b> el Sol es pon per l’<b>oest</b>.":v>40&&v<60?"<b>Migdia:</b> el Sol està cap al <b>sud</b>.":"El Sol es va movent de l’est cap a l’oest."}
+$("sl").oninput=sun;sun();
+/* Mapes */
+const MP={0:"<b>Títol:</b> indica quin territori apareix al mapa i quin tipus d’informació ofereix.",1:"<b>Llegenda:</b> explica què signifiquen els símbols o colors del mapa.",2:"<b>Contingut:</b> és el territori representat, amb colors, noms de llocs, símbols i línies.",3:"<b>Rosa dels vents:</b> mostra els punts cardinals (nord, sud, est i oest).",4:"<b>Escala:</b> indica la relació entre la mida del mapa i la mida real del territori."};
+$("mp").innerHTML='<rect x="2" y="2" width="696" height="296" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="3"/><g data-k="0"><rect x="180" y="12" width="340" height="38" rx="19" fill="#f0d000"/><text x="350" y="38" text-anchor="middle" font-weight="800" font-size="18" fill="#2a2400">Mapa de la meva illa</text></g><g data-k="2"><rect x="30" y="62" width="440" height="190" rx="10" fill="#cfe9f6"/><path d="M100 190q30-80 120-90t140 40-60 80-150 10z" fill="#9ccf8b" stroke="#4d8a4d" stroke-width="3"/><circle cx="230" cy="160" r="8" fill="#c4553a"/><path d="M260 120q40 20 70 50" stroke="#3d7fc4" stroke-width="4" fill="none"/><text x="244" y="164" font-size="13" fill="#1d2b28">Poble</text></g><g data-k="1"><rect x="490" y="62" width="180" height="90" rx="10" fill="var(--soft)" stroke="var(--td)" stroke-width="2"/><circle cx="510" cy="86" r="7" fill="#c4553a"/><text x="526" y="91" font-size="13" fill="var(--ink)">Poble</text><rect x="503" y="106" width="14" height="8" fill="#9ccf8b"/><text x="526" y="115" font-size="13" fill="var(--ink)">Bosc</text><path d="M503 134h14" stroke="#3d7fc4" stroke-width="4"/><text x="526" y="139" font-size="13" fill="var(--ink)">Riu</text></g><g data-k="3" transform="translate(580 210)"><circle r="38" fill="var(--soft)" stroke="var(--td)" stroke-width="2"/><path d="M0-30l8 30-8 30-8-30z" fill="#c4553a"/><path d="M-30 0l30-8 30 8-30 8z" fill="var(--td)"/><text y="-40" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">N</text></g><g data-k="4"><path d="M30 275h160" stroke="var(--ink)" stroke-width="4"/><path d="M30 268v14M110 270v10M190 268v14" stroke="var(--ink)" stroke-width="3"/><text x="30" y="266" font-size="12" fill="var(--ink)">0</text><text x="190" y="266" text-anchor="end" font-size="12" fill="var(--ink)">100 km</text></g>';
+hs("mp","mpinfo",MP);
+/* Coordenades */
+const lats=[60,30,0,-30],lons=[-30,0,30,60],X0=90,Y0=30,dx=170,dy=85;
+let co='<rect x="'+X0+'" y="'+Y0+'" width="510" height="255" fill="#cfe9f6" stroke="var(--td)" stroke-width="2"/><path d="M280 70l70 20 50 40-20 50-70 20-60-60z" fill="#9ccf8b" opacity=".8"/>';
+lats.forEach((l,i)=>{co+=`<line x1="${X0}" x2="${X0+510}" y1="${Y0+i*dy}" y2="${Y0+i*dy}" stroke="${l==0?"#c4553a":"#8aa"}" stroke-width="${l==0?3:1.5}"/><text x="${X0-8}" y="${Y0+i*dy+5}" text-anchor="end" font-size="14" font-weight="700" fill="var(--ink)">${l==0?"0° Equador":Math.abs(l)+"° "+(l>0?"N":"S")}</text>`});
+lons.forEach((l,i)=>{co+=`<line y1="${Y0}" y2="${Y0+255}" x1="${X0+i*dx}" x2="${X0+i*dx}" stroke="${l==0?"#c4553a":"#8aa"}" stroke-width="${l==0?3:1.5}"/><text x="${X0+i*dx}" y="${Y0+280}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${l==0?"0° Greenwich":Math.abs(l)+"° "+(l>0?"E":"O")}</text>`});
+$("co").innerHTML=co+'<circle id="pt" r="9" fill="#c4553a" stroke="#fff" stroke-width="3" cx="-50" cy="-50"/>';
+$("co").onclick=e=>{const r=$("co").getBoundingClientRect(),k=700/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k;if(x<X0||x>X0+510||y<Y0||y>Y0+255)return;
+const lon=Math.round(((x-X0)/dx*30-30)/10)*10,lat=Math.round((60-(y-Y0)/dy*30)/10)*10;
+$("pt").setAttribute("cx",X0+(lon+30)/30*dx);$("pt").setAttribute("cy",Y0+(60-lat)/30*dy);
+$("coinfo").innerHTML=`${Math.abs(lat)}° ${lat>0?"N":lat<0?"S":"(Equador)"}, ${Math.abs(lon)}° ${lon>0?"E":lon<0?"O":"(Greenwich)"}`};
+/* Quiz */
+const Q=[["Quants planetes hi ha al Sistema Solar?",["6","8","9"],1],["Què provoca la rotació de la Terra?",["Les estacions","El dia i la nit"],1],["Quant dura la translació?",["24 hores","365 dies i 6 hores"],1],["Quina esfera és el conjunt dels éssers vius?",["Biosfera","Hidrosfera","Geosfera"],0],["Quin pas trenca les roques en trossets?",["Erosió","Sedimentació"],0],["Per on surt el Sol?",["Oest","Est","Sud"],1],["Què s’escriu primer a les coordenades?",["La longitud","La latitud"],1],["Quin element del mapa explica els símbols?",["Escala","Llegenda","Títol"],1]];
+let sc=0,dn=0;
+$("qz").innerHTML=Q.map((q,i)=>`<div class="box q"><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<button class="btn" data-i="${i}" data-j="${j}">${o}</button>`).join("")}</div>`).join("");
+$("qz").onclick=e=>{const b=e.target.closest("button");if(!b||b.parentNode.dataset.d)return;const q=Q[b.dataset.i],j=+b.dataset.j;b.parentNode.dataset.d=1;dn++;
+if(j==q[2]){b.classList.add("ok");sc++}else{b.classList.add("ko");b.parentNode.querySelector(`[data-j="${q[2]}"]`).classList.add("ok")}
+$("sc").textContent=`Punts: ${sc} de ${dn}`+(dn==Q.length?(sc==Q.length?" — Perfecte!":" — Repassa i torna-ho a provar."):"")};
+show(location.hash.slice(1));
+</script></body></html>
