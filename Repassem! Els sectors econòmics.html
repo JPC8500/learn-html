@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Repassem! Els sectors econòmics</title>
+<style>
+:root{--bg:#f6f4ef;--sf:#fff;--tx:#1d2330;--mu:#5d6676;--bd:#e0dccf;--ok:#1f9d63;--bad:#d64545;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171d;--sf:#1e232c;--tx:#eceff4;--mu:#9aa4b5;--bd:#303744;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171d;--sf:#1e232c;--tx:#eceff4;--mu:#9aa4b5;--bd:#303744;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:20px 16px 8px;max-width:960px;margin:auto}
+h1{margin:0;font-size:clamp(1.8rem,5vw,2.6rem);letter-spacing:-.02em}
+.sub{color:var(--mu);margin:2px 0 10px}
+.pg{height:8px;border-radius:8px;background:var(--bd);overflow:hidden}.pg i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;max-width:960px;margin:auto}
+nav button{flex:none;border:2px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:999px;padding:8px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+nav button.on{border-color:var(--c);background:var(--c);color:#fff}
+main{max-width:960px;margin:auto;padding:4px 16px 48px}
+h2{font-size:1.6rem;margin:12px 0 4px}h3{margin:26px 0 8px;font-size:1.15rem;color:var(--c);text-transform:uppercase;letter-spacing:.04em}
+.in,.bx{background:var(--sf);border:2px solid var(--bd);border-left:6px solid var(--c);border-radius:14px;padding:12px 16px;margin:8px 0}
+.bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0}
+.sw{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--mu);cursor:pointer}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:8px 0}
+.cd,.cm,.st{background:var(--sf);border:2px solid var(--bd);border-top:5px solid var(--c);border-radius:14px;padding:14px;text-align:center}
+.cd{cursor:pointer;transition:transform .15s}.cd:hover{transform:translateY(-2px)}
+.em{font-size:2.2rem;line-height:1.1}h4{margin:6px 0;font-size:1.02rem}
+.cd p,.st p{margin:4px 0;color:var(--mu);font-size:.95rem}.cd .ex{color:var(--tx);font-weight:600;font-size:.9rem}
+.hide .cd:not(.open):not(.nd) .ds{display:none}
+.hide .cd:not(.open):not(.nd)::after{content:"Toca per veure";color:var(--mu);font-size:.8rem}
+.cm{text-align:left}.cm ul{margin:4px 0;padding-left:20px}.cm li{margin:4px 0}
+.fl{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;justify-content:center;margin:8px 0}
+.fl .st{flex:1 1 180px;max-width:260px}.ar{align-self:center;font-size:1.6rem;color:var(--c)}
+.dn{margin-top:28px;border:0;border-radius:12px;background:var(--c);color:#fff;padding:12px 18px;font:inherit;cursor:pointer}
+.dn.ok{background:var(--ok)}
+.q{background:var(--sf);border:2px solid var(--bd);border-radius:16px;padding:18px;margin-top:10px}
+.qd{font-size:1.1rem;background:var(--bg);border-radius:12px;padding:12px;margin:10px 0}
+.op{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border-radius:12px;border:2px solid var(--bd);background:var(--sf);color:var(--tx);font:inherit;cursor:pointer}
+.op.g{border-color:var(--ok);background:var(--ok);color:#fff}.op.b{border-color:var(--bad);background:var(--bad);color:#fff}
+.nx{margin-top:8px;border:0;border-radius:12px;background:var(--c);color:#fff;padding:10px 18px;font:inherit;cursor:pointer}
+@media(max-width:520px){.ar{transform:rotate(90deg);flex-basis:100%;text-align:center}}
+</style></head><body>
+<header><h1>Repassem! 📘</h1><p class="sub">Els sectors econòmics, les màquines i el planeta. Toca cada targeta i fes el test final.</p>
+<div class="pg"><i id="pb"></i></div><p class="sub" id="pt"></p></header>
+<nav id="nv"></nav><main id="mn"></main>
+<script>
+const D=[
+{t:'On comença tot?',e:'🌍',c:'#2e9e5b',intro:'Són els materials que obtenim de la natura.',b:[
+{h:'Origen dels materials',c:[
+['🌱','1. Origen vegetal (De les plantes)','S’obtenen de l’agricultura o els boscos.','Fusta; cotó i lli; fruites i verdures, cacau i cereals...'],
+['🐑','2. Origen animal (Dels animals)','S’obtenen de la ramaderia, la pesca o la caça.','Llana i seda; cuir i pells; carn, peix, llet i ous...'],
+['⛰️','3. Origen mineral (De la terra)','S’obtenen de les mines o les pedreres.','Roques i pedres; argila i fang; metalls, petroli...']]},
+{h:'De la natura al producte',p:'El sector primari obté **RECURSOS** de la **NATURA** per cobrir les necessitats de les persones.'},
+{h:'Aquests recursos poden ser:',c:[
+['🍉','Consumir-se directament','com la fruita.'],
+['🧃','O convertir-se en primeres matèries','per elaborar altres productes, com el suc.']]}]},
+{t:'Sector primari',e:'🌾',c:'#c98a12',intro:'Són els treballs que fan servir els recursos de la natura.',b:[
+{h:'Activitats',c:[
+['🧑‍🌾','Agricultura','Conrear la terra per obtenir aliments i plantes.'],
+['🐄','Ramaderia','Criar animals per obtenir aliments i altres productes.'],
+['🎣','Pesca','Capturar peixos i altres animals aquàtics.'],
+['🪓','Silvicultura','Cuidar i aprofitar els boscos. Es poden obtenir materials com el suro, fusta i paper.'],
+['⛏️','Mineria','Extreure minerals i roques del sòl.']]},
+{h:'L’evolució del sector primari',p:'Al llarg del temps, s’han introduït eines i màquines que han facilitat la feina. Això ha permès obtenir més quantitat de recursos.',m:[
+['Abans',['Més persones.','Tasques més lentes.','Només el necessari per viure.']],
+['Ara',['Menys persones.','Tasques més ràpides.','Es produeixen grans quantitats.']]]}]},
+{t:'Sector secundari',e:'🏭',c:'#2f6fed',intro:'El **sector secundari** transforma les primeres matèries en productes elaborats.',b:[
+{h:'Exemple',f:[['🪵','Primera matèria','Fusta.'],['🛠️','Procés d’elaboració','Transformació de la fusta.'],['🪑','Procés elaborat','Moble.']]},
+{h:'Les activitats del sector secundari són:',c:[
+['🏺','L’artesania','Transforma primeres matèries en productes elaborats amb les mans o amb eines senzilles. Es fa en tallers i els productes són únics.','Exemples: Cistelles, Terrisseria, Orfebreria, Rebosteria.'],
+['🤖','La indústria','Transforma primeres matèries amb màquines i eines complexes. Es fa en fàbriques i sovint hi ha fabricació en cadena.']]},
+{h:'Tipus d’indústries',c:[
+['🍎','Alimentària','Elabora aliments i begudes.'],
+['🏗️','Construcció','Construeix edificis, cases i carreteres.'],
+['🔩','Metal·lúrgica','Transforma metalls en objectes i peces.'],
+['🚗','Automobilística','Fabrica cotxes i altres vehicles.'],
+['🧵','Tèxtil','Confecciona roba i teixits.'],
+['💊','Farmacèutica','Prepara medicaments.']]}]},
+{t:'Les màquines',e:'⚙️',c:'#8a4fd6',intro:'Les **màquines** són aparells que permeten fer una feina. Algunes necessiten energia elèctrica o combustible, i d’altres no. Es classifiquen en **simples** i **compostes**.',b:[
+{h:'Màquines simples',p:'Són les que tenen poques peces.',c:[
+['🪨','La palanca','És una barra rígida que es mou sobre un punt de suport i ajuda a fer força.'],
+['🏗️','La politja','És una roda amb una canal per on passa una corda. Serveix per aixecar o baixar objectes pesats.'],
+['📐','El pla inclinat o rampa','És una superfície inclinada que permet pujar i baixar objectes més fàcilment.']]},
+{h:'Màquines compostes',p:'Estan formades per moltes peces i sovint funcionen amb energia.',c:[['🚲','Bicicleta'],['🧺','Rentadora'],['🖥️','Ordinador'],['🚗','Cotxe']]},
+{h:'Les màquines a la vida quotidiana',c:[
+['✈️','Transport','Avions, autobusos, trens, cotxes...'],
+['🚜','Treball','Grues, tractors, equips mèdics.'],
+['📱','Comunicacions','mòbils, ordinadors, tauletes.'],
+['🧹','Tasques domèstiques','rentadora, aspiradora...'],
+['🩻','Ciència i medicina','escàner, exoesquelets...'],
+['🎮','Oci i cultura','internet, televisors, videojocs, llibres electrònics.']]}]},
+{t:'Sector terciari',e:'🛎️',c:'#0f9aa8',intro:'El **sector terciari** no obté productes de la natura ni els transforma. Es dedica a oferir serveis que fan la vida més fàcil, còmode i plena.',b:[
+{h:'Tipus de serveis',c:[
+['🚒','Serveis públics','Depèn de les administracions públiques.','Exemple: policia, hospital, escoles públiques, bombers.'],
+['🏨','Serveis privats','Són propietats de persones o empreses.','Exemple: Botigues, restaurants, hotels.']]},
+{h:'Professions i activitats del sector terciari',c:[
+['🧑‍🏫','Educació','Ensenya i ajuda a aprendre.'],
+['📡','Telecomunicacions','Ens ajuda a comunicar-nos.'],
+['🩺','Sanitat','Cuida la salut de les persones.'],
+['🏛️','Cultura','Ofereix activitats culturals.'],
+['ℹ️','Atenció ciutadana','Ajuda i dona serveis a la població.'],
+['📊','Gestió','Organitza el servei i empreses.'],
+['🚌','Transport','Permet desplaçar persones i mercaderies.'],
+['🛒','Comerç','Vendre i comprar productes.'],
+['🧳','Turisme i oci','Ofereix activitats de lleure i viatge.']]}]},
+{t:'Planeta i patrimoni',e:'♻️',c:'#d4573f',intro:'Algunes activitats humanes poden fer mal al medi natural.',b:[
+{h:'Amenaces als ecosistemes',c:[
+['🏭','Contaminació','De l’aire, l’aigua i el sòl.'],
+['🪵','Desforestació','Destrucció de boscos.'],
+['🚢','Sobreexplotació','Extracció excessiva de recursos.'],
+['🌡️','Canvi climàtic','Augment de la temperatura i fenòmens externs.']]},
+{h:'El nostre patrimoni',p:'Hem de cuidar el patrimoni natural i cultural.',c:[
+['🏞️','Patrimoni natural','Espais naturals, rius, boscos, muntanyes, platges...'],
+['⛪','Patrimoni cultural','Monuments, pobles, tradicions, llengua, festes...']]},
+{h:'Consum responsable',p:'Podem satisfer les nostres necessitats sense fer mal al planeta.',c:[
+['➖','Reduir','Consumir només el que necessitem.'],
+['📦','Reutilitzar','Donar una segona vida als objectes.'],
+['🗑️','Reciclar','Separar correctament els residus.'],
+['🔧','Reparar','Allargar la vida de les coses.']]}]}
+];
+const $=s=>document.querySelector(s),Q=D.length;let cur=0,done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem('sd')||'[]'))}catch(e){}
+const sv=()=>{try{localStorage.setItem('sd',JSON.stringify([...done]))}catch(e){}};
+const B=s=>s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const card=c=>`<div class="cd${c[2]?'':' nd'}"><div class="em">${c[0]}</div><h4>${B(c[1])}</h4>${c[2]?`<div class="ds"><p>${B(c[2])}</p>${c[3]?`<p class="ex">${B(c[3])}</p>`:''}</div>`:''}</div>`;
+function prog(){const n=done.size;$('#pb').style.width=n/Q*100+'%';$('#pt').textContent=n+' de '+Q+' apartats après';
+$('#nv').innerHTML=D.map((s,i)=>`<button style="--c:${s.c}" class="${cur==i?'on':''}" onclick="go(${i})">${done.has(i)?'✅':s.e} ${s.t}</button>`).join('')+`<button style="--c:#444" class="${cur==Q?'on':''}" onclick="go(${Q})">🎯 Test</button>`}
+function go(i){cur=i;prog();i==Q?quiz():sec(i);scrollTo(0,0)}
+function sec(i){const s=D[i];let h=`<div style="--c:${s.c}"><h2>${s.e} ${s.t}</h2><p class="in">${B(s.intro)}</p>
+<div class="bar"><label class="sw"><input type="checkbox" id="rv" ${document.body.classList.contains('hide')?'checked':''}> Mode repàs: tapa les definicions i toca per veure-les</label></div>`;
+for(const b of s.b){h+=`<h3>${b.h}</h3>`;
+if(b.p)h+=`<p class="bx">${B(b.p)}</p>`;
+if(b.c)h+=`<div class="gr">${b.c.map(card).join('')}</div>`;
+if(b.f)h+=`<div class="fl">${b.f.map((x,j)=>(j?'<span class="ar">➜</span>':'')+`<div class="st"><div class="em">${x[0]}</div><h4>${x[1]}</h4><p>${x[2]}</p></div>`).join('')}</div>`;
+if(b.m)h+=`<div class="gr">${b.m.map(x=>`<div class="cm"><h4>${x[0]}</h4><ul>${x[1].map(l=>`<li>${l}</li>`).join('')}</ul></div>`).join('')}</div>`}
+h+=`<button class="dn${done.has(i)?' ok':''}" id="dn">${done.has(i)?'✅ Apartat après':'Marca com a après'}</button></div>`;
+$('#mn').innerHTML=h;
+$('#rv').onchange=e=>document.body.classList.toggle('hide',e.target.checked);
+$('#dn').onclick=()=>{done.has(i)?done.delete(i):done.add(i);sv();prog();sec(i)}}
+document.addEventListener('click',e=>{const c=e.target.closest('.cd');if(c)c.classList.toggle('open')});
+const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+let qs=[],qi=0,sc=0;
+function quiz(){const n={},all=[];D.forEach(s=>s.b.forEach(b=>(b.c||[]).forEach(c=>{n[c[1]]=(n[c[1]]||0)+1;all.push(c)})));
+const pool=all.filter(c=>c[2]&&n[c[1]]==1);qs=sh(pool).slice(0,10).map(c=>({d:c[2]+(c[3]?' '+c[3]:''),a:c[1],o:sh([c[1],...sh(pool.filter(x=>x!=c)).slice(0,3).map(x=>x[1])])}));qi=0;sc=0;q()}
+function q(){const m=$('#mn');if(qi>=qs.length){m.innerHTML=`<div class="q" style="--c:#444"><h2>🎉 Resultat: ${sc} / ${qs.length}</h2><p>${sc>=8?'Molt bé! Domines el tema.':sc>=5?'Vas bé, repassa els apartats que has fallat.':'Torna a repassar els apartats i reintenta-ho.'}</p><button class="nx" onclick="quiz()">Torna-ho a provar</button></div>`;return}
+const x=qs[qi];m.innerHTML=`<div class="q" style="--c:#444"><p class="sub">Pregunta ${qi+1} de ${qs.length}</p><b>A quin concepte correspon aquesta descripció?</b><div class="qd">${B(x.d)}</div>${x.o.map((o,i)=>`<button class="op" data-i="${i}">${o}</button>`).join('')}<div id="fb"></div></div>`;
+m.querySelectorAll('.op').forEach(b=>b.onclick=()=>{const ok=x.o[b.dataset.i]==x.a;if(ok)sc++;m.querySelectorAll('.op').forEach(o=>{o.disabled=true;if(o.textContent==x.a)o.classList.add('g')});if(!ok)b.classList.add('b');$('#fb').innerHTML=`<button class="nx" onclick="qi++;q()">${qi+1<qs.length?'Següent →':'Veure resultat'}</button>`})}
+go(0);
+</script></body></html>
